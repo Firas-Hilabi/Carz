@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-soft: #eef2ff;
+  --color-accent-ink: #ffffff;
+
+  --color-positive: #059669;
+  --color-positive-soft: #ecfdf5;
+  --color-caution: #b45309;
+  --color-caution-soft: #fffbeb;
+  --color-negative: #e11d48;
+  --color-negative-soft: #fff1f2;
+
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans Arabic', sans-serif;
+
+  --radius-card: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #080c18;
+    --color-surface: #0f1729;
+    --color-surface-raised: #16203a;
+    --color-border: #1e293b;
+    --color-border-strong: #334155;
+    --color-ink: #e8edf7;
+    --color-muted: #94a3b8;
+    --color-faint: #64748b;
+
+    --color-accent: #6366f1;
+    --color-accent-hover: #818cf8;
+    --color-accent-soft: #1e1b4b;
+
+    --color-positive: #34d399;
+    --color-positive-soft: #052e26;
+    --color-caution: #fbbf24;
+    --color-caution-soft: #2e2205;
+    --color-negative: #fb7185;
+    --color-negative-soft: #3b0a16;
+  }
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.carz-calendar .react-calendar {
+  width: 17.5rem;
+  max-width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.carz-calendar .react-calendar button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.carz-calendar .react-calendar button:disabled {
+  cursor: default;
+}
+
+.carz-calendar .react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: auto;
+  margin-block-end: 0.5rem;
+}
+
+.carz-calendar .react-calendar__navigation button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.carz-calendar .react-calendar__navigation__label {
+  flex-grow: 1;
+  border: 1px solid var(--color-border-strong) !important;
+}
+
+.carz-calendar .react-calendar__navigation button:enabled:hover,
+.carz-calendar .react-calendar__navigation button:enabled:focus,
+.carz-calendar .react-calendar__navigation button:enabled:focus-visible {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.carz-calendar .react-calendar__navigation button:disabled {
+  background: none;
+  opacity: 0.35;
+}
+
+.carz-calendar .react-calendar__month-view__weekdays {
+  margin-block-end: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--color-faint);
+}
+
+.carz-calendar .react-calendar__month-view__weekdays__weekday {
+  padding: 0.35rem 0;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.carz-calendar .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+  cursor: default;
+}
+
+.carz-calendar .react-calendar__tile {
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.carz-calendar .react-calendar__year-view .react-calendar__tile,
+.carz-calendar .react-calendar__decade-view .react-calendar__tile {
+  aspect-ratio: auto;
+  padding-block: 0.85rem;
+}
+
+.carz-calendar .react-calendar__tile:enabled:hover,
+.carz-calendar .react-calendar__tile:enabled:focus,
+.carz-calendar .react-calendar__tile:enabled:focus-visible {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.carz-calendar .react-calendar__tile:disabled {
+  background: none;
+  background-color: transparent;
+  color: var(--color-faint);
+  opacity: 0.4;
+}
+
+.carz-calendar .react-calendar__tile--now {
+  background: transparent;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.carz-calendar .react-calendar__tile--now:enabled:hover,
+.carz-calendar .react-calendar__tile--now:enabled:focus {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.carz-calendar .react-calendar__tile--active,
+.carz-calendar .react-calendar__tile--active:enabled:hover,
+.carz-calendar .react-calendar__tile--active:enabled:focus,
+.carz-calendar .react-calendar__tile--active:enabled:focus-visible,
+.carz-calendar .react-calendar__tile--hasActive,
+.carz-calendar .react-calendar__tile--hasActive:enabled:hover,
+.carz-calendar .react-calendar__tile--hasActive:enabled:focus {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+}
+
+.carz-calendar .react-calendar__month-view__days__day--weekend {
+  color: inherit;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-muted);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@keyframes carz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-step-in {
+  animation: carz-fade-up 0.28s ease-out both;
+}
+
+@keyframes carz-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-border-strong) 40%, transparent),
+    transparent
+  );
+  animation: carz-shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

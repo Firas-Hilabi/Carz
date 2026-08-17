@@ -1,0 +1,30 @@
+{
+  "name": "carz-lease",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carz — digital car lease application prototype with mocked government verification",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev --workspace @carz/server",
+    "dev:web": "npm run dev --workspace @carz/web",
+    "build": "npm run build --workspace @carz/server && npm run build --workspace @carz/web",
+    "start": "npm run start --workspace @carz/server",
+    "test": "npm run test --workspace @carz/server",
+    "typecheck": "npm run typecheck --workspace @carz/server && npm run typecheck --workspace @carz/web",
+    "docs:openapi": "npm run docs:openapi --workspace @carz/server",
+    "db:migrate": "npm run db:migrate --workspace @carz/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

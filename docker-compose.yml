@@ -1,0 +1,96 @@
+# One command to a working system: `docker compose up --build`, then open
+# http://localhost:3000
+#
+# MySQL and the app, nothing else. The app image is production-shaped — a single
+# Node process serving both the built React app and the API on one port, which is
+# the same arrangement the CloudPanel deployment uses.
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: carz-dev-root
+      MYSQL_DATABASE: carz_lease
+      MYSQL_USER: carz
+      MYSQL_PASSWORD: carz-dev-password
+    ports:
+      # 3307 on the host, not 3306: a developer very likely already has MySQL
+      # running locally, and silently colliding with it is a miserable ten
+      # minutes for whoever hits it.
+      - '3307:3306'
+    volumes:
+      - carz-mysql:/var/lib/mysql
+    healthcheck:
+      # The app depends on this being *healthy*, not merely started. MySQL's
+      # container accepts connections several seconds before the server is
+      # actually ready, and `depends_on: service_started` races that gap.
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-u', 'root', '-pcarz-dev-root']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      LOG_LEVEL: info
+
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_USER: carz
+      MYSQL_PASSWORD: carz-dev-password
+      MYSQL_DATABASE: carz_lease
+      MYSQL_CONNECTION_LIMIT: 10
+
+      # The mock providers are mounted on this same process, and the app calls
+      # them over real HTTP. Pointing this at a genuine provider is the only
+      # change needed to go live.
+      GOV_API_BASE_URL: http://127.0.0.1:3000/mock-gov
+      GOV_TIMEOUT_MS: 2500
+      GOV_MAX_RETRIES: 2
+      GOV_TOTAL_DEADLINE_MS: 6000
+      GOV_BREAKER_FAILURE_THRESHOLD: 5
+      GOV_BREAKER_OPEN_MS: 30000
+      GOV_MOCK_MODE: scenario
+
+      # NODE_ENV=production disables the docs by default. Re-enabled here on
+      # purpose: this compose file exists so someone can review the API.
+      ENABLE_API_DOCS: 'true'
+
+      # The default is 10 writes/min, which is the right production value — each
+      # write costs an RSA unwrap and two billable provider calls. Raised here
+      # only so `seal-request.mjs --all` can sweep all twelve scenarios (two
+      # writes each) in one pass instead of pausing for the window to reset.
+      # Drop this line to exercise the limiter at its real setting.
+      RATE_LIMIT_WRITE_PER_MINUTE: 60
+      RATE_LIMIT_READ_PER_MINUTE: 600
+
+      # ---------------------------------------------------------------------
+      # DEVELOPMENT KEYS. Generated for this compose file and committed
+      # deliberately so that restarting the stack does not orphan previously
+      # encrypted rows — with ephemeral keys, every restart makes existing
+      # applications unreadable, which makes the demo confusing rather than
+      # secure.
+      #
+      # They are worthless precisely because they are public. Anything real
+      # uses `npm run keygen -w @carz/server` and a secrets manager. The server
+      # refuses to start in production without these set, which is why they are
+      # here rather than blank.
+      # ---------------------------------------------------------------------
+      CRYPTO_PRIVATE_KEY_PKCS8: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDDq/GEvgUo9WHUXbi9mcPt9fCX9251ruQCJ8KCjlIZtJ8J09f/X1BFyEissNl9NrOxbuEVt0/IQhYtd8qW5cV60NIKorRPeYMaAxRBu/rudt3afJ74D2rW7srnHmcM1yykhDoNa2n0Dnbnpg0lrCLnWSDz8YSF9kQxe3evva28lYLAozMo0lH7lr++/2MZPkXjTdoud+V6ETurAWnIq+C4RiK9CsrVaO8GgpDnArgiLHtOGmeZQAN9Bl6qPsTqtyh1UPUbJKajlkPgaoF+CfhglDQnBvYh7y8lk5oFJZ1Mro3Tc2sr9nry30PPwraoVQBzlDhlvWElDCTwo1gXa2zFAgMBAAECggEAAg494M+gPUBqsTD03mUNpmPVjbsnOWxHb/Bb/kQhf6yimRdVJxUowjrq7ImFF2gqNhx8l95Po8Jx+jNOeQxb6UDlXAA+lbEom+7ZWSFw7u1nwkJZ5zA+RpjGn+v1WDCwgt/yvi5ZNBusyx02+STYTwbkLjvk0QV3zO9HoByFhTwmJiBpgywc3/2HhfIdSD/wHV+ln1CPDRZh9QF2cSmSJFLBDzwIxIo3vPFPwle1Pf1izB0JD3QkCwhJaQ7sEYRIWDqbW9wgiFMDFip4Fh5hQKdNmDahN8y669eS9XeWFKlKerJAQ1GB8lfwXrIYI5EKVFPiRbkD7C1N4jbVp3pD0QKBgQDy2Ei0IuqGb4edsK4IhXLOvf1s9IlPpAD/fP/o+Ybc8+FYqdOq8He9iBjG/H3z1w7EOwTdx7vc2BFzHChvb8BSdi5OjuJCxFSsUQb7E6Qh9wtl5mqbHKekqkH2ipcaaqLD3BywwW81T/NH7BEjhW0IsNlATiOa3oySC+RTZhES7QKBgQDORXjvGKLN7PRbU2z4R9xvCSTsxpl83qPVClc6TV+mSwg/wt3i40Y8xleuKHB4jc+GjUpFx2b2zP2t49rLjopQsaDaDsY9x0HPo6HlwWq4GKRqCj3AjfGRVWUMIaycclxsFe20Eb+BLvSkdgTsr5MLhC9P/Rgj5zo00MXClAJOOQKBgGtfiB3lxk50p8DoarqnzpBs3s26/a9x82MDsN8g3Sl6x6t9Q3K0ai0qLNJmt4YGE6hd9BPfiUfnXSfJTnOfNKkBSg5ADPi6eDnMhcqj75F4+tguXfqBW/ppsUrCEneCqL7y5ticXoBy/j1Rum47Q29xSk2tfv6t4fd9PJJHccstAoGAXzvwE+P59r16LFgeLZtwCMveAnvHDcH1Pj0h/McQbESkMFwV+dUY7qJchQois2Y19FdzfTgNL9GBJjHXKLhM3+jC7Sp5GLjQh79y1hMw5IJsFpFX5XkjmQgmOS2q9ihOx5BwSP0Qv+IgDXZ325dMerqy5WljJeByHURuqeGQFvECgYAwwsaGhfNRKpjVr0EWwYFNT63n1njxDllWmRmOqmn7dfbdHfOsSDG9dVPluVKpb7HKXlDHxe+4sf4aye3xbaSwOnxaV8yKGFXkhwPge05gQT16dZEefGltdxXZdvttXXHsa3vPCPUeGZ9Q2dwKrgzdMq5dKufVuDTowzgd6tVbOA==
+      DATA_ENCRYPTION_KEY: D1t4Sp2tpbXv8rB9syfEwp2C1vhmcAjKKi7sr+gsN+g=
+      DATA_INDEX_HMAC_KEY: 1g8odVfpovn24L229taHO7OpS9kC/mMWfjG0XcLdGPk=
+
+volumes:
+  carz-mysql:

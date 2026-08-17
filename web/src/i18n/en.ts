@@ -1,0 +1,266 @@
+export const en = {
+  'app.name': 'Carz',
+  'app.tagline': 'Lease application',
+  'app.switchLanguage': 'العربية',
+  'app.switchLanguageLabel': 'Switch to Arabic',
+
+  'step.details': 'Your details',
+  'step.car': 'Car & lease',
+  'step.review': 'Check & confirm',
+  'step.decision': 'Decision',
+  'step.progressLabel': 'Application progress',
+  'step.counter': 'Step {current} of {total}',
+  'step.completed': '(completed)',
+  'step.current': '(current)',
+  'step.srHeading': '{step} — Carz lease application',
+
+  'nav.back': 'Back',
+  'nav.continue': 'Continue',
+  'nav.submit': 'Submit and verify',
+
+  'details.title': 'Your details',
+  'details.subtitle':
+    'We check these against the national identity register and the credit bureau.',
+  'details.fullName': 'Full name',
+  'details.fullNamePlaceholder': 'As written on your national ID',
+  'details.nationalId': 'National ID / Iqama',
+  'details.nationalIdPlaceholder': '10 digits',
+  'details.nationalIdHint': 'Starts with 1 for citizens, 2 for residents',
+  'details.dateOfBirth': 'Date of birth',
+  'details.email': 'Email',
+  'details.emailPlaceholder': 'you@example.com',
+  'details.phone': 'Mobile number',
+  'details.phonePlaceholder': '05XXXXXXXX',
+  'details.employment': 'Employment status',
+  'details.income': 'Monthly income',
+  'details.incomePlaceholder': '15000',
+  'details.incomeHint': 'Before deductions. We verify this against the bureau.',
+  'details.privacy':
+    'Your National ID, date of birth and income are encrypted in your browser before they are sent, and stay encrypted at rest. They are never written to our logs.',
+
+  'employment.employed_private': 'Employed — private sector',
+  'employment.employed_government': 'Employed — government',
+  'employment.self_employed': 'Self-employed',
+  'employment.retired': 'Retired',
+  'employment.student': 'Student',
+  'employment.unemployed': 'Not currently employed',
+
+  'car.title': 'Choose your car',
+  'car.subtitle': 'Pick a vehicle, then a lease term. Monthly figures include VAT.',
+  'car.selected': 'Selected',
+  'car.from': 'From',
+  'car.perMonth': '/month',
+  'car.termsFor': 'Lease terms for the {car}',
+  'car.termMonths': '{months} months',
+  'car.annualKm': '{km} km/year',
+  'car.downPayment': '{amount} down payment',
+  'car.searchLabel': 'Find a car',
+  'car.searchPlaceholder': 'Search make, model or body type',
+  'car.noMatches': 'No cars match that search.',
+  'car.showingAll': 'Showing all {count} cars',
+  'car.showingSome': 'Showing {shown} of {count} cars',
+
+  'body.Sedan': 'Sedan',
+  'body.SUV': 'SUV',
+  'body.Crossover': 'Crossover',
+
+  'review.title': 'Check and confirm',
+  'review.subtitle':
+    'Make sure everything is right — we run the identity check as soon as you submit.',
+  'review.yourDetails': 'Your details',
+  'review.yourLease': 'Your lease',
+  'review.edit': 'Edit',
+  'review.name': 'Name',
+  'review.nationalId': 'National ID',
+  'review.dateOfBirth': 'Date of birth',
+  'review.email': 'Email',
+  'review.phone': 'Mobile',
+  'review.employment': 'Employment',
+  'review.declaredIncome': 'Declared income',
+  'review.vehicle': 'Vehicle',
+  'review.trim': 'Trim',
+  'review.term': 'Term',
+  'review.mileage': 'Annual mileage',
+  'review.downPayment': 'Down payment',
+  'review.monthlyPayment': 'Monthly payment',
+  'review.perMonthSuffix': '/ month',
+  'review.consent':
+    'I authorise Carz to verify my identity against the national register and to obtain my credit report for the purpose of assessing this lease application. I understand this decision is made automatically and that I can ask for it to be reviewed by a person.',
+  'review.retention':
+    'We record the wording you agreed to and the time you agreed to it. We keep your data only as long as we need it to administer this application.',
+
+  'verify.title': 'Checking your details',
+  'verify.subtitle': 'This usually takes a few seconds. You don’t need to do anything.',
+  'verify.animationLabel': 'Verification in progress',
+  'verify.identity': 'Identity',
+  'verify.identityDescription': 'Confirming who you are',
+  'verify.credit': 'Affordability',
+  'verify.creditDescription': 'Checking that this lease is affordable for you',
+  'verify.state.pending': 'Waiting',
+  'verify.state.running': 'Checking',
+  'verify.state.verified': 'Confirmed',
+  'verify.state.attention': 'Needs review',
+  'verify.state.unavailable': 'No response',
+  'verify.detail.queued': 'Waiting',
+  'verify.detail.sent': 'In progress',
+  'verify.detail.retrying': 'Still checking…',
+  'verify.detail.matched': 'Completed',
+  'verify.detail.noMatch': 'Needs a manual check',
+  'verify.detail.partial': 'Needs a manual check',
+  'verify.detail.unavailable': 'Did not respond — a member of our team will complete this',
+  'verify.slow':
+    'This is taking longer than usual. One of the verification services is slow to respond — we’re still waiting, and your application is safe.',
+  'verify.lostTrack': 'We lost track of this check',
+  'verify.checkAgain': 'Check again',
+
+  'decision.approved.title': 'You’re approved',
+  'decision.approved.lead':
+    'Your identity was confirmed and this lease fits comfortably within your commitments.',
+  'decision.needs_review.title': 'A person needs to look at this',
+  'decision.needs_review.lead':
+    'We couldn’t complete every check automatically, so one of our team will finish it by hand.',
+  'decision.rejected.title': 'We can’t approve this application',
+  'decision.rejected.lead':
+    'Based on the checks below, we’re not able to offer this lease today.',
+  'decision.reference': 'Reference',
+  'decision.degradedOne':
+    'One of the checks we rely on did not respond when we ran it. That is a problem at our end, not with your application — so it goes to a member of our team rather than being declined.',
+  'decision.degradedMany':
+    'Some of the checks we rely on did not respond when we ran them. That is a problem at our end, not with your application — so it goes to a member of our team rather than being declined.',
+  'decision.source.identity': 'identity',
+  'decision.source.credit': 'credit',
+  'decision.next.title': 'What happens next',
+  'decision.next.1': 'One of our credit team reviews your application by hand.',
+  'decision.next.2': 'We may email you for a document — keep an eye on {email}.',
+  'decision.next.3': 'You’ll get a decision within one business day.',
+  'decision.figures.title': 'Check results',
+  'decision.figures.encrypted': 'Encrypted',
+  'decision.figures.creditScore': 'Credit score',
+  'decision.figures.verifiedIncome': 'Verified income',
+  'decision.figures.commitments': 'Existing commitments',
+  'decision.figures.dti': 'Debt-to-income',
+  'decision.figures.note':
+    'These figures were sent to your browser encrypted and decrypted locally — they never appeared in plaintext on the network or in our logs.',
+  'decision.technical': 'Technical detail',
+  'decision.technicalSummary': '{count} upstream calls',
+  'decision.technicalSummaryOne': '1 upstream call',
+  'decision.technicalRetry': ' · includes an automatic retry',
+  'decision.codes': 'Decision codes',
+  'decision.policyLine': 'Policy {version} · reference {reference}',
+  'decision.trail.provider': 'Provider',
+  'decision.trail.attempt': 'Attempt',
+  'decision.trail.outcome': 'Outcome',
+  'decision.trail.http': 'HTTP',
+  'decision.trail.latency': 'Latency',
+  'decision.decidedAt': 'Decided {when}',
+  'decision.startOver': 'Start a new application',
+  'decision.appeal':
+    'If you believe any of the information above is wrong, you can ask us to review this decision manually. Quote reference {reference}.',
+  'decision.incomplete.title': 'We couldn’t finish this check',
+  'decision.incomplete.body':
+    'Your application is saved under reference {reference}. Our team will pick it up and be in touch.',
+  'decision.awaitingLabel': 'Awaiting decision',
+
+  'reason.IDENTITY_UNAVAILABLE':
+    'We could not complete the identity check because the service did not respond.',
+  'reason.CREDIT_UNAVAILABLE':
+    'We could not complete the affordability check because the service did not respond.',
+  'reason.IDENTITY_NOT_VERIFIED':
+    'We could not match your details to the national identity register.',
+  'reason.IDENTITY_AMBIGUOUS':
+    'Your identity details partially matched our records and need a manual check.',
+  'reason.IDENTITY_NAME_MISMATCH':
+    'The name provided does not match the name on the identity record.',
+  'reason.IDENTITY_NAME_PARTIAL_MATCH':
+    'The name provided is close to, but not identical to, our records.',
+  'reason.IDENTITY_DOB_MISMATCH':
+    'The date of birth provided does not match the identity record.',
+  'reason.ID_EXPIRED': 'Your national ID has expired. Please renew it and reapply.',
+  'reason.ID_EXPIRES_BEFORE_LEASE_END':
+    'Your national ID expires before the end of the lease term. A shorter term may be available.',
+  'reason.APPLICANT_UNDER_MIN_AGE': 'You are below the minimum age for a lease application.',
+  'reason.APPLICANT_OVER_MAX_AGE_AT_TERM':
+    'You would be above our maximum age at the end of the lease term.',
+  'reason.CREDIT_BELOW_THRESHOLD': 'Your credit score is below our minimum.',
+  'reason.CREDIT_BORDERLINE':
+    'Your credit score is close to our threshold, so a person will review it.',
+  'reason.CREDIT_NO_RECORD':
+    'We could not find a credit history for you, so your application needs a manual review.',
+  'reason.CREDIT_THIN_FILE':
+    'Your credit history is limited, so your application needs a manual review.',
+  'reason.AFFORDABILITY_DTI_TOO_HIGH':
+    'Your existing commitments plus this lease exceed what we can responsibly approve.',
+  'reason.AFFORDABILITY_BORDERLINE':
+    'Your monthly commitments are close to our limit, so a person will review this.',
+  'reason.INCOME_UNVERIFIED':
+    'We could not verify your income, so your application needs a manual review.',
+  'reason.INCOME_DECLARATION_MISMATCH':
+    'The income you entered differs noticeably from the figure on record.',
+  'reason.EMPLOYMENT_NEEDS_REVIEW':
+    'Your employment status requires a manual affordability assessment.',
+  'reason.ALL_CHECKS_PASSED':
+    'Your identity was confirmed and the lease fits comfortably within your commitments.',
+
+  'down.title': 'We can’t process applications right now',
+  'down.network': 'We couldn’t reach Carz. Check your connection and try again.',
+  'down.server':
+    'We are having a technical problem at our end. This is not a problem with your application.',
+  'down.reassurance': 'Nothing you entered has been lost.',
+  'down.reassuranceRest':
+    'Your details are still here — reopen this page in a few minutes and you can pick up where you left off.',
+  'down.retry': 'Try again',
+  'down.supportRef': 'If you contact us, quote:',
+
+  'form.required': 'required',
+  'form.chooseDate': 'Choose a date',
+  'form.openCalendar': 'Open calendar',
+  'form.closeCalendar': 'Close calendar',
+  'form.today': 'Today',
+  'form.clear': 'Clear',
+  'form.search': 'Search',
+  'form.noResults': 'No matches',
+  'form.optionsAvailable': '{count} options available',
+
+  'sim.title': 'Simulation controls',
+  'sim.subtitle': 'Reproduce any verification outcome on demand',
+  'sim.explain':
+    'The mock provider keys its behaviour off digits 6–9 of the National ID, so every branch is deterministic. Picking a row fills the whole form with a placeholder applicant and selects a car, so you can go straight to submitting. Everything stays editable.',
+  'sim.providerStatus': 'Provider status:',
+  'sim.healthy': 'Healthy',
+  'sim.forcedOutage': 'Forced outage',
+  'sim.takeDown': 'Take providers down',
+  'sim.restore': 'Restore providers',
+  'sim.outcome.approved': 'Approved',
+  'sim.outcome.rejected': 'Rejected',
+  'sim.outcome.needs_review': 'Needs review',
+  'error.fullName': 'Please enter your full name',
+  'error.nationalId': 'That National ID does not look right — please double-check it',
+  'error.dateOfBirth': 'Enter a valid date of birth',
+  'error.email': 'Enter a valid email address',
+  'error.phone': 'Enter a Saudi mobile number, e.g. 0512345678',
+  'error.employmentStatus': 'Choose your employment status',
+  'error.declaredMonthlyIncomeSar': 'Enter your monthly income',
+  'error.carId': 'Choose a car',
+  'error.leaseOptionId': 'Choose a lease term',
+  'error.consentGranted': 'We need your consent to run these checks',
+  'publicReason.identity.blocking': 'We could not confirm your identity from the details you provided.',
+  'publicReason.identity.warning': 'Your identity details need to be checked by a member of our team.',
+  'publicReason.identity.info': 'Your identity was confirmed.',
+  'publicReason.document.blocking': 'Your national ID must be valid for the full lease term.',
+  'publicReason.document.warning': 'Your identity document needs to be checked by a member of our team.',
+  'publicReason.document.info': 'Your identity document is valid for the lease term.',
+  'publicReason.eligibility.blocking': 'You do not currently meet the eligibility criteria for this lease.',
+  'publicReason.eligibility.warning': 'Your eligibility needs to be confirmed by a member of our team.',
+  'publicReason.eligibility.info': 'You meet the eligibility criteria for this lease.',
+  'publicReason.criteria.blocking': 'This application does not meet our current lending criteria.',
+  'publicReason.criteria.warning': 'Your application needs an affordability review by a member of our team.',
+  'publicReason.criteria.info': 'Your application meets our lending criteria.',
+  'publicReason.unavailable.blocking': 'We could not complete one of the required checks.',
+  'publicReason.unavailable.warning': 'One of the checks we rely on did not respond, so we could not complete it automatically.',
+  'publicReason.unavailable.info': 'All checks responded normally.',
+  'publicReason.passed.blocking': 'All checks completed.',
+  'publicReason.passed.warning': 'All checks completed.',
+  'publicReason.passed.info': 'All checks completed successfully.',
+} as const;
+
+export type TranslationKey = keyof typeof en;

@@ -1,0 +1,40 @@
+{
+  "name": "@carz/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carz lease API: applications, verification orchestration, decision engine and the mock government service.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../.env src/index.ts",
+    "build": "tsup",
+    "start": "node --env-file-if-exists=../.env dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "docs:openapi": "tsx scripts/generate-openapi.ts",
+    "keygen": "tsx scripts/keygen.ts",
+    "db:migrate": "tsx --env-file-if-exists=../.env scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@carz/shared": "*",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.12.0",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.7.0",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.1",
+    "@types/swagger-ui-express": "^4.1.7",
+    "tsup": "^8.3.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
